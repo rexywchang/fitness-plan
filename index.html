@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>全面運動員 · 五年計畫</title>
+<style>
+  :root{
+    --bg:#0f1115; --card:#181b22; --card2:#1f232c; --ink:#e8eaed; --muted:#9aa0aa;
+    --line:#2a2f3a; --accent:#5b8cff; --accent2:#4ad4a0; --warn:#ffb454; --test:#c07cff;
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f4f6f9; --card:#ffffff; --card2:#f0f3f7; --ink:#1a1d23; --muted:#5c636e;
+      --line:#e2e6ec; --accent:#2f6bff; --accent2:#12a97a; --warn:#b9770f; --test:#8a3fe0; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC",sans-serif;
+    line-height:1.6;-webkit-text-size-adjust:100%}
+  .wrap{max-width:680px;margin:0 auto;padding:0 16px calc(48px + env(safe-area-inset-bottom))}
+  header{padding:20px 0 10px}
+  .flag{display:inline-block;font-size:12px;letter-spacing:.04em;color:var(--accent);
+    border:1px solid var(--accent);border-radius:999px;padding:3px 10px;margin-bottom:8px}
+  h1{font-size:20px;margin:0 0 2px}
+  .sub{color:var(--muted);font-size:13px}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);
+    display:flex;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+  nav button{background:var(--card2);color:var(--ink);border:1px solid var(--line);
+    border-radius:10px;padding:8px 12px;font-size:15px;cursor:pointer;flex:0 0 auto}
+  nav button:active{transform:scale(.96)}
+  .datebox{flex:1 1 auto;text-align:center}
+  .datebox .wd{font-size:16px;font-weight:600}
+  .datebox .dt{font-size:12px;color:var(--muted)}
+  #today{color:var(--accent);border-color:var(--accent)}
+  .theme{margin:16px 0 6px;font-size:15px;font-weight:600;color:var(--accent2)}
+  .banner{background:var(--card2);border:1px solid var(--line);border-radius:var(--radius);
+    padding:12px 14px;margin:12px 0;font-size:13.5px;color:var(--muted)}
+  .banner b{color:var(--ink)}
+  .slot{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    margin:12px 0;overflow:hidden}
+  .slot-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .slot-h .lbl{font-weight:600;font-size:14.5px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--test);color:var(--test)}
+  .slot-note{font-size:12.5px;color:var(--muted);padding:8px 14px 0}
+  .item{border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none}
+  .item-h{padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+  .item-h:active{background:var(--card2)}
+  .item-h .nm{font-weight:600;font-size:14.5px}
+  .item-h .dt{font-size:12.5px;color:var(--muted);margin-top:1px}
+  .item-h .chev{margin-left:auto;color:var(--muted);transition:transform .18s;flex:0 0 auto}
+  .item.open .chev{transform:rotate(90deg)}
+  .detail{display:none;padding:0 14px 14px;font-size:14px}
+  .item.open .detail{display:block}
+  .detail h4{margin:14px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .detail p{margin:4px 0}
+  .detail ol,.detail ul{margin:4px 0;padding-left:20px}
+  .detail li{margin:3px 0}
+  .why{color:var(--muted)}
+  .safety{background:rgba(255,180,84,.12);border:1px solid var(--warn);border-radius:10px;
+    padding:8px 12px;margin:10px 0;font-size:13.5px}
+  .safety b{color:var(--warn)}
+  .dose{background:var(--card2);border-radius:10px;padding:8px 12px;margin:10px 0;font-size:13.5px}
+  .src{font-size:12px;color:var(--muted);margin-top:10px}
+  .empty{background:var(--card);border:1px dashed var(--line);border-radius:var(--radius);
+    padding:24px 16px;text-align:center;color:var(--muted);margin:16px 0}
+  footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .foot-links{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="flag" id="yearFlag">Y1</span>
+    <h1 id="planTitle">全面運動員 · 五年計畫</h1>
+    <div class="sub" id="dailyFixed"></div>
+  </header>
+
+  <nav>
+    <button id="prev" aria-label="前一天">◀</button>
+    <div class="datebox">
+      <div class="wd" id="navWd">—</div>
+      <div class="dt" id="navDt"></div>
+    </div>
+    <button id="next" aria-label="後一天">▶</button>
+    <button id="today">今天</button>
+  </nav>
+
+  <div id="weekBanner" class="banner" style="display:none"></div>
+  <main id="day"></main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="plan/5yr-plan.md">五年計畫全文</a>
+      <a href="plan/video-extracts.md">影片教材庫</a>
+      <a href="CLAUDE.md">怎麼回報進度</a>
+    </div>
+    <div>執行中卡住、想調整或有疑問 → 在 Selah 跟我說,或用 Claude Code app 開這個 repo(見「怎麼回報進度」)。</div>
+  </footer>
+</div>
+
+<script>
+const pad=n=>String(n).padStart(2,'0');
+const toKey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseKey=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d);};
+const addDays=(k,n)=>{const d=parseKey(k);d.setDate(d.getDate()+n);return toKey(d);};
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+let SCHED=null, EX=null, cur=null;
+
+async function boot(){
+  try{
+    [SCHED,EX]=await Promise.all([
+      fetch('data/schedule.json').then(r=>r.json()),
+      fetch('data/exercises.json').then(r=>r.json())
+    ]);
+  }catch(e){
+    document.getElementById('day').innerHTML='<div class="empty">載入資料失敗,重新整理看看。</div>';
+    return;
+  }
+  const m=SCHED.meta||{};
+  document.getElementById('planTitle').textContent=m.title||'五年計畫';
+  document.getElementById('yearFlag').textContent=m.year_flag||'Y1';
+  document.getElementById('dailyFixed').textContent=m.daily_fixed||'';
+
+  const days=Object.keys(SCHED.days).sort();
+  const todayK=toKey(new Date());
+  let start=(location.hash||'').replace('#','');
+  if(!SCHED.days[start]){
+    start = SCHED.days[todayK] ? todayK
+          : (todayK < days[0] ? days[0]
+          : (todayK > days[days.length-1] ? days[days.length-1] : todayK));
+  }
+  window.addEventListener('hashchange',()=>{const k=location.hash.replace('#','');if(k){cur=k;render();}});
+  document.getElementById('prev').onclick=()=>go(addDays(cur,-1));
+  document.getElementById('next').onclick=()=>go(addDays(cur,1));
+  document.getElementById('today').onclick=()=>go(toKey(new Date()));
+  go(start);
+}
+function go(k){cur=k;location.hash=k;render();}
+
+function itemHTML(it){
+  const ex=EX[it.ex];
+  if(!ex) return `<div class="item"><div class="item-h"><div><div class="nm">${esc(it.ex)}</div>
+    <div class="dt">${esc(it.detail||'')}</div></div></div></div>`;
+  let d='';
+  d+=ex.summary?`<p>${esc(ex.summary)}</p>`:'';
+  d+=ex.why?`<p class="why">${esc(ex.why)}</p>`:'';
+  if(ex.how&&ex.how.length){d+='<h4>怎麼做</h4><ol>'+ex.how.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>';}
+  if(ex.cues&&ex.cues.length){d+='<h4>重點</h4><ul>'+ex.cues.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';}
+  if(ex.mistakes&&ex.mistakes.length){d+='<h4>常見錯誤</h4><ul>'+ex.mistakes.map(s=>`<li>${esc(s)}</li>`).join('')+'</ul>';}
+  if(ex.safety){d+=`<div class="safety"><b>⚠ 安全</b> ${esc(ex.safety)}</div>`;}
+  if(ex.dose){d+=`<div class="dose"><b>你的量</b> ${esc(ex.dose)}</div>`;}
+  if(ex.note){d+=`<p class="why">${esc(ex.note)}</p>`;}
+  if(ex.source){d+=`<div class="src">出處:${esc(ex.source)}</div>`;}
+  return `<div class="item">
+    <div class="item-h" onclick="this.parentNode.classList.toggle('open')">
+      <div><div class="nm">${esc(ex.name_zh||it.ex)}</div>
+      <div class="dt">${esc(it.detail||ex.summary||'')}</div></div>
+      <span class="chev">›</span>
+    </div>
+    <div class="detail">${d}</div>
+  </div>`;
+}
+
+function render(){
+  const wd=parseKey(cur).getDay();
+  const wdName=['日','一','二','三','四','五','六'][wd];
+  const day=SCHED.days[cur];
+  document.getElementById('navWd').textContent=day?day.weekday:`週${wdName}`;
+  document.getElementById('navDt').textContent=cur;
+
+  const wb=document.getElementById('weekBanner');
+  if(day&&SCHED.meta&&SCHED.meta.week_note){
+    wb.style.display='block';
+    wb.innerHTML=`<b>本週:</b>${esc(SCHED.meta.week_note)}<br><br><b>原則:</b>${esc(SCHED.meta.principle||'')}`;
+  }else{wb.style.display='none';}
+
+  const main=document.getElementById('day');
+  if(!day){
+    main.innerHTML=`<div class="empty">這天還沒排課表。<br>看 <a href="plan/5yr-plan.md" style="color:var(--accent)">五年計畫</a>,或在 Selah 叫我幫你排。</div>`;
+    return;
+  }
+  let h=`<div class="theme">${esc(day.theme||'')}</div>`;
+  for(const s of day.slots){
+    h+=`<section class="slot"><div class="slot-h"><span class="lbl">${esc(s.label)}</span>`;
+    if(s.test)h+=`<span class="badge">測驗</span>`;
+    h+=`</div>`;
+    if(s.note)h+=`<div class="slot-note">${esc(s.note)}</div>`;
+    if(s.items&&s.items.length){h+=s.items.map(itemHTML).join('');}
+    else h+=`<div class="slot-note" style="padding-bottom:12px">—</div>`;
+    h+=`</section>`;
+  }
+  main.innerHTML=h;
+  window.scrollTo(0,0);
+}
+boot();
+</script>
+</body>
+</html>

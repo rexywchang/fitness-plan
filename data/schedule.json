@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "title": "全面運動員 · 五年計畫",
+    "year_flag": "Y1 · 暴力上槓 muscle-up",
+    "week_note": "第一週 = 測驗週。唯一任務是把起點『數字』測出來,不是衝表現。測完下週校準。",
+    "daily_fixed": "每天早上 10 下醒神伏地挺身(一半改手放腰)。工作日日間去單雙槓做 GTG、下班騎車當 Zone2 有氧。",
+    "principle": "日間 GTG 全程留餘力,別力竭,否則晚上沒力、隔天日間也垮。晚間你挑 1-3 晚,保底週二(力量)、週四(防傷)。"
+  },
+  "days": {
+    "2026-07-06": {
+      "weekday": "週一",
+      "theme": "測驗 + 輕起步",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下,一半改手放腰"}]},
+        {"label": "日間 · 單雙槓", "test": true, "note": "測完就好,別再加練——留餘力給接下來幾天", "items": [
+          {"ex": "pullup", "detail": "測:力竭最多幾下,記下來"},
+          {"ex": "dip", "detail": "測:力竭最多幾下"},
+          {"ex": "dead-hang", "detail": "測:能吊幾秒"}
+        ]},
+        {"label": "下班 · 騎車", "note": "視天氣,壞天跳過不補", "items": [{"ex": "zone2", "detail": "1.5 小時,能講話的強度"}]},
+        {"label": "晚 · 家(輕)", "note": "第一天輕,建立下背熱身習慣", "items": [
+          {"ex": "cat-cow", "detail": "5-8 次"},
+          {"ex": "pelvic-tilt", "detail": "10-15 次"},
+          {"ex": "glute-bridge", "detail": "10-15 次"},
+          {"ex": "leg-raise", "detail": "輕,屈膝版即可,腰翹就停"}
+        ]}
+      ]
+    },
+    "2026-07-07": {
+      "weekday": "週二",
+      "theme": "晚 A · 力量(保底做)",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下,一半手放腰"}]},
+        {"label": "日間 · 單雙槓", "note": "GTG:每組做最多量的一半,分散做,不力竭", "items": [
+          {"ex": "gtg", "detail": "先讀懂這個概念"},
+          {"ex": "pullup", "detail": "GTG 分散做"},
+          {"ex": "dip", "detail": "GTG 分散做"}
+        ]},
+        {"label": "下班 · 騎車", "note": "視天氣", "items": [{"ex": "zone2", "detail": "1.5 小時"}]},
+        {"label": "晚 A · 家", "note": "先做完 3 個下背熱身,再進 squat / leg raise;腰翹就停", "items": [
+          {"ex": "cat-cow", "detail": "5-8 次"},
+          {"ex": "pelvic-tilt", "detail": "10-15 次"},
+          {"ex": "glute-bridge", "detail": "10-15 次"},
+          {"ex": "squat", "detail": "3 組,蹲到底"},
+          {"ex": "leg-raise", "detail": "3 組,下背貼地"}
+        ]}
+      ]
+    },
+    "2026-07-08": {
+      "weekday": "週三",
+      "theme": "晚 B · 活動度 + 倒立(彈性)",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下,一半手放腰"}]},
+        {"label": "日間 · 單雙槓", "note": "GTG,順手拍張背後照測翼狀肩胛", "items": [
+          {"ex": "pullup", "detail": "GTG 分散做"},
+          {"ex": "dip", "detail": "GTG 分散做"}
+        ]},
+        {"label": "下班 · 騎車", "note": "視天氣", "items": [{"ex": "zone2", "detail": "1.5 小時"}]},
+        {"label": "晚 B · 家", "items": [
+          {"ex": "bridge", "detail": "循序漸進,別硬折腰"},
+          {"ex": "handstand-wall", "detail": "先熱身手腕;背對牆最安全"},
+          {"ex": "floor-sitting", "detail": "邊看東西邊坐,累積時間"}
+        ]}
+      ]
+    },
+    "2026-07-09": {
+      "weekday": "週四",
+      "theme": "晚 C · 防傷(保底做)",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下,一半手放腰"}]},
+        {"label": "日間 · 單雙槓", "note": "GTG", "items": [
+          {"ex": "pullup", "detail": "GTG 分散做"},
+          {"ex": "dip", "detail": "GTG 分散做"}
+        ]},
+        {"label": "下班 · 騎車", "note": "視天氣", "items": [{"ex": "zone2", "detail": "1.5 小時"}]},
+        {"label": "晚 C · 家", "note": "這是你五年不中斷的地基,別跳過", "items": [
+          {"ex": "copenhagen-plank", "detail": "測能撐幾秒(左右)"},
+          {"ex": "tibialis-raise", "detail": "15-25 下"},
+          {"ex": "neck-isometric", "detail": "前後左右各撐幾秒;做完別馬上起身"}
+        ]}
+      ]
+    },
+    "2026-07-10": {
+      "weekday": "週五",
+      "theme": "輕 / 休",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下"}]},
+        {"label": "日間 · 單雙槓", "note": "GTG,週末前放輕", "items": [
+          {"ex": "pullup", "detail": "GTG,量少一點"},
+          {"ex": "dip", "detail": "GTG,量少一點"}
+        ]},
+        {"label": "下班 · 騎車", "note": "視天氣", "items": [{"ex": "zone2", "detail": "1.5 小時"}]},
+        {"label": "晚 · 家", "note": "休息,或做點活動度放鬆", "items": [
+          {"ex": "hip-flexor-stretch", "detail": "每邊 20-30 秒"},
+          {"ex": "floor-sitting", "detail": "看劇時累積"}
+        ]}
+      ]
+    },
+    "2026-07-11": {
+      "weekday": "週六",
+      "theme": "週末測驗 · 爆發 + 活動度",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下"}]},
+        {"label": "測驗(白天找時間)", "test": true, "note": "熱身後測,記下每項數字", "items": [
+          {"ex": "broad-jump", "detail": "量距離(目標線 2.7m)"},
+          {"ex": "cossack-squat", "detail": "測能不能左右各蹲到底"},
+          {"ex": "bridge-test", "detail": "量下巴離手肘多遠"}
+        ]},
+        {"label": "有氧", "note": "沒有通勤,自己安排", "items": [{"ex": "zone2", "detail": "長騎或慢跑,輕鬆"}]}
+      ]
+    },
+    "2026-07-12": {
+      "weekday": "週日",
+      "theme": "週末測驗 · 有氧 + 規劃",
+      "slots": [
+        {"label": "晨 · 家", "items": [{"ex": "pushup", "detail": "10 下,或全休"}]},
+        {"label": "測驗(找個操場)", "test": true, "note": "這是有氧起點,很重要", "items": [
+          {"ex": "cooper-test", "detail": "12 分鐘跑最遠,算 VO2max(建議)"},
+          {"ex": "mile-test", "detail": "或改測 1 英里計時,二選一"},
+          {"ex": "floor-sitting", "detail": "測能撐幾分鐘不用手"}
+        ]},
+        {"label": "晚 · 規劃", "note": "把這週測到的數字記進 progress,下週回報給 Selah 校準", "items": []}
+      ]
+    }
+  }
+}
