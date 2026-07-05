@@ -33,7 +33,13 @@
 
 - **小調整**(某天換動作、加減份量、換晚間做哪幾項):直接改 `data/schedule.json` 對應日期。
 - **加新日期課表**:仿照現有 `days` 裡的結構新增(`label` / `test` / `note` / `items` 的 `ex`+`detail`)。動作若 `exercises.json` 沒有,**先在那裡補一筆詳解再引用**——網頁靠 id 對應,引用不存在的 id 會顯示不出詳解。
+- **下週課表歸週日**:每週日 Rex 跟 Selah 一起排下週。你平日只微調本週,不要自己往後排整週——真有需要(週日漏排),排上後標註「草稿,待 Selah 校」。
 - 改完告訴 Rex:**push 後 GitHub Pages 約 1–2 分鐘生效**,手機重新整理即可。
+- push 會觸發 CI(`validate`):驗兩個 JSON 語法 + 所有 `ex` id 都存在。**紅了先修再結束**,不然網頁可能白屏。
+
+## 節奏規則(deload)
+
+每第 4 週是 deload 週:GTG 減半、晨間改普通 pushup、晚間只留活動度;出國/生病週直接算 deload,不補課。Rex 若在 deload 週想加量,提醒他這條是防肌腱炎的保命符,寫在 `plan/5yr-plan.md`。
 
 ## 什麼你當場處理,什麼要回 Selah
 
